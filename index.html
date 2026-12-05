@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenya Net Pay Calculator 2026: PAYE, NSSF, SHIF & Housing Levy | PesaClear</title>
+<meta name="description" content="Free Kenya salary calculator. Enter your gross pay and see your exact PAYE, NSSF, SHIF, Housing Levy and take-home pay using 2026 rates.">
+<style>
+:root{--navy:#12305f;--ink:#14213d;--gold:#e0a82e;--bg:#f6f7fa;--card:#fff;--line:#dde2ec;--mute:#5b6577;--green:#1f7a4d}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1830;--card:#14264a;--ink:#eef1f8;--line:#2a3e66;--mute:#a7b3cc;--navy:#e8edf8;--green:#5fd39a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#12305f;color:#fff;padding:14px 20px;border-bottom:4px solid var(--gold)}
+header b{font-size:1.25rem;letter-spacing:.2px}header span{color:#e0a82e;margin-left:10px;font-size:.9rem}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin:.4em 0 .3em;color:var(--navy)}
+h2{font-size:1.3rem;margin:2em 0 .5em;color:var(--navy)}
+.lead{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+label{font-weight:600;display:block;margin-bottom:6px}
+.row{display:flex;gap:10px}
+.row span{display:flex;align-items:center;padding:0 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-weight:600}
+input{flex:1;font:inherit;font-size:1.3rem;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+input:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+.take{margin:22px 0 6px;color:var(--mute)}
+.big{font-size:clamp(2rem,9vw,3rem);font-weight:800;color:var(--green);line-height:1.1}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:16px 0 4px;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mute)}
+.legend em{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;font-style:normal}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sub td{color:var(--mute)}tr.tot td{font-weight:800;border-bottom:0;font-size:1.1rem}
+.note{font-size:.9rem;color:var(--mute);margin-top:14px}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:24px 16px}
+p,li{max-width:68ch}
+</style>
+</head>
+<body>
+<header><b>PesaClear</b><span>Money, made clear</span></header>
+<main>
+<h1>Kenya net pay calculator 2026</h1>
+<p class="lead">Enter your monthly gross salary to see what goes to PAYE, NSSF, SHIF and the Housing Levy, and what lands in your account.</p>
+
+<div class="card">
+<label for="g">Monthly gross salary</label>
+<div class="row"><span>KSh</span><input id="g" type="text" inputmode="numeric" placeholder="e.g. 80,000" autocomplete="off"></div>
+<div id="out" hidden>
+<p class="take">Your take-home pay</p>
+<div class="big" id="net"></div>
+<div class="bar" id="bar" role="img" aria-label="Breakdown of gross salary"></div>
+<div class="legend" id="leg"></div>
+<table>
+<tr><td>Gross salary</td><td id="r_g"></td></tr>
+<tr><td>NSSF (6%, up to KSh 108,000)</td><td id="r_n"></td></tr>
+<tr><td>SHIF (2.75%, minimum KSh 300)</td><td id="r_s"></td></tr>
+<tr><td>Housing Levy (1.5%)</td><td id="r_h"></td></tr>
+<tr class="sub"><td>Taxable pay</td><td id="r_t"></td></tr>
+<tr class="sub"><td>Tax before relief</td><td id="r_b"></td></tr>
+<tr class="sub"><td>Personal relief</td><td id="r_r"></td></tr>
+<tr><td>PAYE (income tax)</td><td id="r_p"></td></tr>
+<tr class="tot"><td>Net pay</td><td id="r_net"></td></tr>
+</table>
+<p class="note">Yearly take-home: <b id="yr"></b>. Total deducted: <b id="ded"></b> (<span id="pct"></span> of gross).</p>
+</div>
+</div>
+
+<h2>How your Kenyan salary is calculated</h2>
+<p>Your employer works out four deductions. NSSF, SHIF and the Housing Levy are taken first, and they reduce the pay that gets taxed. PAYE is then charged on what remains, and your monthly personal relief of KSh 2,400 comes off the tax.</p>
+<h2>2026 rates used</h2>
+<ul>
+<li><b>NSSF:</b> 6% of pay, up to KSh 108,000 (maximum KSh 6,480 a month).</li>
+<li><b>SHIF:</b> 2.75% of gross pay, minimum KSh 300.</li>
+<li><b>Affordable Housing Levy:</b> 1.5% of gross pay.</li>
+<li><b>PAYE:</b> 10% on the first KSh 24,000, 25% on the next 8,333, 30% on the next 467,667, 32.5% on the next 300,000, and 35% above KSh 800,000 (monthly taxable pay).</li>
+<li><b>Personal relief:</b> KSh 2,400 a month.</li>
+</ul>
+<p class="note">This is an estimate for cash pay with no other deductions. Allowances, pension top-ups, insurance relief, mortgage interest, loans or SACCO deductions can change your payslip. Rates were checked against KRA guidance in December 2026. Proposed changes to PAYE relief are not law until Parliament passes them, and we will update this page if they are. PesaClear is not a tax advisor.</p>
+</main>
+<footer>&copy; 2026 PesaClear. Money, made clear.</footer>
+<script>
+const KES=n=>"KSh "+n.toLocaleString("en-KE",{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(g){
+  const nssf=Math.min(g,108000)*0.06, shif=Math.max(300,g*0.0275), ahl=g*0.015;
+  const taxable=Math.max(0,g-nssf-shif-ahl);
+  const bands=[[24000,.10],[8333,.25],[467667,.30],[300000,.325],[Infinity,.35]];
+  let left=taxable,tax=0;
+  for(const[w,r]of bands){const x=Math.min(left,w);tax+=x*r;left-=x;if(left<=0)break}
+  const paye=Math.max(0,tax-2400);
+  return{g,nssf,shif,ahl,taxable,tax,relief:Math.min(tax,2400),paye,net:g-nssf-shif-ahl-paye};
+}
+if(typeof module!=="undefined")module.exports=calc;
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id),inp=$("g");
+function show(){
+  const v=parseFloat(inp.value.replace(/[^0-9.]/g,""));
+  if(!v||v<=0){$("out").hidden=true;return}
+  const c=calc(v);$("out").hidden=false;
+  $("net").textContent=KES(c.net);
+  $("r_g").textContent=KES(c.g);$("r_n").textContent="- "+KES(c.nssf);$("r_s").textContent="- "+KES(c.shif);
+  $("r_h").textContent="- "+KES(c.ahl);$("r_t").textContent=KES(c.taxable);$("r_b").textContent=KES(c.tax);
+  $("r_r").textContent="- "+KES(c.relief);$("r_p").textContent="- "+KES(c.paye);$("r_net").textContent=KES(c.net);
+  const d=c.g-c.net;$("yr").textContent=KES(c.net*12);$("ded").textContent=KES(d);$("pct").textContent=(d/c.g*100).toFixed(1)+"%";
+  const parts=[["Take-home",c.net,"#1f7a4d"],["PAYE",c.paye,"#e0a82e"],["NSSF",c.nssf,"#4a78c2"],["SHIF",c.shif,"#8d6fd1"],["Housing",c.ahl,"#c4527a"]];
+  $("bar").innerHTML=parts.map(p=>`<i style="width:${p[1]/c.g*100}%;background:${p[2]}"></i>`).join("");
+  $("leg").innerHTML=parts.map(p=>`<span><em style="background:${p[2]}"></em>${p[0]}</span>`).join("");
+}
+inp.addEventListener("input",()=>{const d=inp.value.replace(/[^0-9]/g,"");inp.value=d?Number(d).toLocaleString("en-KE"):"";show()});
+}
+</script>
+</body>
+</html>

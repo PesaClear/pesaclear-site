@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M-Pesa Charges Calculator 2026: Send Money, Withdraw & ATM Fees | PesaClear</title>
+<meta name="description" content="Free M-Pesa charges calculator for Kenya. Enter an amount to see the exact fee to send money, withdraw at an agent or withdraw at an ATM, using 2026 Safaricom rates.">
+<style>
+:root{--navy:#12305f;--ink:#14213d;--gold:#e0a82e;--bg:#f6f7fa;--card:#fff;--line:#dde2ec;--mute:#5b6577;--green:#1f7a4d}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1830;--card:#14264a;--ink:#eef1f8;--line:#2a3e66;--mute:#a7b3cc;--navy:#e8edf8;--green:#5fd39a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#12305f;color:#fff;padding:14px 20px;border-bottom:4px solid var(--gold)}
+header b{font-size:1.25rem;letter-spacing:.2px}header span{color:#e0a82e;margin-left:10px;font-size:.9rem}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin:.4em 0 .3em;color:var(--navy)}
+h2{font-size:1.3rem;margin:2em 0 .5em;color:var(--navy)}
+.lead{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+label{font-weight:600;display:block;margin-bottom:6px}
+.row{display:flex;gap:10px}
+.row span{display:flex;align-items:center;padding:0 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-weight:600}
+input{flex:1;font:inherit;font-size:1.3rem;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+input:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+.take{margin:22px 0 6px;color:var(--mute)}
+.big{font-size:clamp(2rem,9vw,3rem);font-weight:800;color:var(--green);line-height:1.1}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:16px 0 4px;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mute)}
+.legend em{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;font-style:normal}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sub td{color:var(--mute)}tr.tot td{font-weight:800;border-bottom:0;font-size:1.1rem}
+.note{font-size:.9rem;color:var(--mute);margin-top:14px}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:24px 16px}
+p,li{max-width:68ch}
+
+header a{color:#fff;text-decoration:none}
+select{flex:1;font:inherit;font-size:1.1rem;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+.tools{display:grid;gap:14px;margin-top:20px}
+a.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;color:var(--ink);text-decoration:none}
+a.tool:hover{border-color:var(--gold)}a.tool b{display:block;color:var(--navy);font-size:1.15rem}a.tool span{color:var(--mute);font-size:.95rem}
+.err{color:#c0392b;font-weight:600}.scroll{overflow-x:auto}
+th{text-align:left;padding:8px 0;border-bottom:2px solid var(--line);font-size:.85rem;color:var(--mute)}th:not(:first-child),td.n{text-align:right}
+</style>
+</head>
+<body>
+<header><a href="/"><b>PesaClear</b></a><span>Money, made clear</span></header>
+<main>
+<h1>M-Pesa charges calculator 2026</h1>
+<p class="lead">Pick what you want to do, enter the amount, and see the exact Safaricom fee before you press send.</p>
+<div class="card">
+<label for="t">Transaction type</label>
+<div class="row"><select id="t"><option value="send">Send money (M-Pesa, Airtel Money, T-Kash)</option><option value="agent">Withdraw at an M-Pesa agent</option><option value="atm">Withdraw at an ATM</option></select></div>
+<label for="a" style="margin-top:16px">Amount</label>
+<div class="row"><span>KSh</span><input id="a" type="text" inputmode="numeric" placeholder="e.g. 5,000" autocomplete="off"></div>
+<p class="note err" id="err" hidden></p>
+<div id="out" hidden>
+<p class="take">Fee</p>
+<div class="big" id="fee"></div>
+<table>
+<tr><td>Amount</td><td id="r_a"></td></tr>
+<tr><td>Fee (excise duty included)</td><td id="r_f"></td></tr>
+<tr class="tot"><td>Total taken from your M-Pesa</td><td id="r_t"></td></tr>
+<tr class="sub"><td>Fee as a share of the amount</td><td id="r_p"></td></tr>
+</table>
+</div>
+</div>
+<h2>M-Pesa send and withdraw charges (2026)</h2>
+<div class="scroll"><table><tr><th>Amount (KSh)</th><th>Send money fee</th><th>Agent withdrawal fee</th></tr><tr><td>1 - 49</td><td class="n">Free</td><td class="n">N/A</td></tr><tr><td>50 - 100</td><td class="n">Free</td><td class="n">11</td></tr><tr><td>101 - 500</td><td class="n">7</td><td class="n">29</td></tr><tr><td>501 - 1,000</td><td class="n">13</td><td class="n">29</td></tr><tr><td>1,001 - 1,500</td><td class="n">23</td><td class="n">29</td></tr><tr><td>1,501 - 2,500</td><td class="n">33</td><td class="n">29</td></tr><tr><td>2,501 - 3,500</td><td class="n">53</td><td class="n">52</td></tr><tr><td>3,501 - 5,000</td><td class="n">57</td><td class="n">69</td></tr><tr><td>5,001 - 7,500</td><td class="n">78</td><td class="n">87</td></tr><tr><td>7,501 - 10,000</td><td class="n">90</td><td class="n">115</td></tr><tr><td>10,001 - 15,000</td><td class="n">100</td><td class="n">167</td></tr><tr><td>15,001 - 20,000</td><td class="n">105</td><td class="n">185</td></tr><tr><td>20,001 - 35,000</td><td class="n">108</td><td class="n">197</td></tr><tr><td>35,001 - 50,000</td><td class="n">108</td><td class="n">278</td></tr><tr><td>50,001 - 250,000</td><td class="n">108</td><td class="n">309</td></tr></table></div>
+<h2>ATM withdrawal charges</h2>
+<div class="scroll"><table><tr><th>Amount (KSh)</th><th>ATM fee</th></tr><tr><td>200 - 2,500</td><td class="n">35</td></tr><tr><td>2,501 - 5,000</td><td class="n">69</td></tr><tr><td>5,001 - 10,000</td><td class="n">115</td></tr><tr><td>10,001 - 35,000</td><td class="n">203</td></tr></table></div>
+<h2>Things worth knowing</h2>
+<ul>
+<li>Sending money to Airtel Money and T-Kash costs the same as sending to another M-Pesa user.</li>
+<li>The sender pays the send fee. The receiver pays only if they withdraw.</li>
+<li>The maximum per transaction is KSh 250,000, and the daily limit is KSh 500,000.</li>
+<li>You cannot withdraw less than KSh 50 at an agent, and ATM withdrawals start at KSh 200.</li>
+<li>Deposits, balance checks and buying airtime are free.</li>
+<li>Large amounts cost the same fee after KSh 20,000 (KSh 108 to send), so one bigger transfer is cheaper than many small ones.</li>
+</ul>
+<p class="note">Fees were checked against Safaricom's published tariff in December 2026. Safaricom can change tariffs, and fees for Buy Goods, Pochi la Biashara and Fuliza are different and not included here. Always confirm the charge on your M-Pesa confirmation screen before entering your PIN. PesaClear is not a financial advisor.</p>
+</main>
+<footer><a href="/">All PesaClear tools</a> &middot; &copy; 2026 PesaClear. Money, made clear.</footer>
+<script>
+const B=[[1, 49, 0, null], [50, 100, 0, 11], [101, 500, 7, 29], [501, 1000, 13, 29], [1001, 1500, 23, 29], [1501, 2500, 33, 29], [2501, 3500, 53, 52], [3501, 5000, 57, 69], [5001, 7500, 78, 87], [7501, 10000, 90, 115], [10001, 15000, 100, 167], [15001, 20000, 105, 185], [20001, 35000, 108, 197], [35001, 50000, 108, 278], [50001, 250000, 108, 309]],A=[[200, 2500, 35], [2501, 5000, 69], [5001, 10000, 115], [10001, 35000, 203]];
+function calc(t,a){
+  if(t==="send"){if(a>250000)return{e:"The maximum per transaction is KSh 250,000."};const r=B.find(x=>a>=x[0]&&a<x[1]+1);return r?{f:r[2]}:{e:"Enter an amount of at least KSh 1."}}
+  if(t==="agent"){if(a<50)return{e:"You cannot withdraw less than KSh 50 at an agent."};if(a>250000)return{e:"The maximum per transaction is KSh 250,000."};const r=B.find(x=>a>=x[0]&&a<x[1]+1);return{f:r[3]}}
+  if(a<200)return{e:"ATM withdrawals start at KSh 200."};if(a>35000)return{e:"ATM withdrawals above KSh 35,000 are not covered in the published tariff."};
+  return{f:A.find(x=>a>=x[0]&&a<x[1]+1)[2]};
+}
+if(typeof module!=="undefined")module.exports=calc;
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id),inp=$("a"),sel=$("t");
+const K=n=>"KSh "+n.toLocaleString("en-KE",{minimumFractionDigits:2,maximumFractionDigits:2});
+function show(){
+  const v=parseFloat(inp.value.replace(/[^0-9.]/g,""));
+  $("out").hidden=true;$("err").hidden=true;
+  if(!v)return;
+  const c=calc(sel.value,v);
+  if(c.e){$("err").textContent=c.e;$("err").hidden=false;return}
+  $("out").hidden=false;$("fee").textContent=c.f===0?"Free":K(c.f);
+  $("r_a").textContent=K(v);$("r_f").textContent=c.f===0?"Free":K(c.f);$("r_t").textContent=K(v+c.f);$("r_p").textContent=(c.f/v*100).toFixed(2)+"%";
+}
+inp.addEventListener("input",()=>{const d=inp.value.replace(/[^0-9]/g,"");inp.value=d?Number(d).toLocaleString("en-KE"):"";show()});
+sel.addEventListener("change",show);
+}
+</script>
+</body>
+</html>

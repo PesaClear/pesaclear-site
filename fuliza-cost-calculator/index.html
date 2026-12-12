@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuliza Charges Calculator 2026: Access Fee, Daily Fee & Excise | PesaClear</title>
+<meta name="description" content="Free Fuliza charges calculator for Kenya. Enter how much you borrow and for how many days to see the 1% access fee, daily maintenance fees, excise duty and your total cost.">
+<style>
+:root{--navy:#12305f;--ink:#14213d;--gold:#e0a82e;--bg:#f6f7fa;--card:#fff;--line:#dde2ec;--mute:#5b6577;--green:#1f7a4d}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1830;--card:#14264a;--ink:#eef1f8;--line:#2a3e66;--mute:#a7b3cc;--navy:#e8edf8;--green:#5fd39a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#12305f;color:#fff;padding:14px 20px;border-bottom:4px solid var(--gold)}
+header b{font-size:1.25rem;letter-spacing:.2px}header span{color:#e0a82e;margin-left:10px;font-size:.9rem}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin:.4em 0 .3em;color:var(--navy)}
+h2{font-size:1.3rem;margin:2em 0 .5em;color:var(--navy)}
+.lead{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+label{font-weight:600;display:block;margin-bottom:6px}
+.row{display:flex;gap:10px}
+.row span{display:flex;align-items:center;padding:0 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-weight:600}
+input{flex:1;font:inherit;font-size:1.3rem;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+input:focus{outline:3px solid var(--gold);border-color:var(--gold)}
+.take{margin:22px 0 6px;color:var(--mute)}
+.big{font-size:clamp(2rem,9vw,3rem);font-weight:800;color:var(--green);line-height:1.1}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:16px 0 4px;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mute)}
+.legend em{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;font-style:normal}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sub td{color:var(--mute)}tr.tot td{font-weight:800;border-bottom:0;font-size:1.1rem}
+.note{font-size:.9rem;color:var(--mute);margin-top:14px}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:24px 16px}
+p,li{max-width:68ch}
+
+header a{color:#fff;text-decoration:none}
+select{flex:1;font:inherit;font-size:1.1rem;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+.tools{display:grid;gap:14px;margin-top:20px}
+a.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;color:var(--ink);text-decoration:none}
+a.tool:hover{border-color:var(--gold)}a.tool b{display:block;color:var(--navy);font-size:1.15rem}a.tool span{color:var(--mute);font-size:.95rem}
+.err{color:#c0392b;font-weight:600}.scroll{overflow-x:auto}
+th{text-align:left;padding:8px 0;border-bottom:2px solid var(--line);font-size:.85rem;color:var(--mute)}th:not(:first-child),td.n{text-align:right}
+</style>
+</head>
+<body>
+<header><a href="/"><b>PesaClear</b></a><span>Money, made clear</span></header>
+<main>
+<h1>Fuliza charges calculator 2026</h1>
+<p class="lead">See what a Fuliza overdraft really costs: the one-off access fee, the daily fee, excise duty and the total.</p>
+<div class="card">
+<label for="a">Amount you borrow (KSh 1 to 70,000)</label>
+<div class="row"><span>KSh</span><input id="a" type="text" inputmode="numeric" placeholder="e.g. 1,500" autocomplete="off"></div>
+<label for="d" style="margin-top:16px">Days until you repay in full</label>
+<div class="row"><input id="d" type="text" inputmode="numeric" placeholder="e.g. 7" autocomplete="off"></div>
+<p class="note">Use 0 if you repay the same day you borrow.</p>
+<p class="note err" id="err" hidden></p>
+<div id="out" hidden>
+<p class="take">Total Fuliza cost</p>
+<div class="big" id="tot"></div>
+<table>
+<tr><td>Access fee (1%, one-off)</td><td id="r_a"></td></tr>
+<tr><td>Daily maintenance fee per day</td><td id="r_d"></td></tr>
+<tr><td>Days you are charged</td><td id="r_n"></td></tr>
+<tr><td>Daily fees before excise</td><td id="r_m"></td></tr>
+<tr><td>Excise duty (20% of daily fees)</td><td id="r_x"></td></tr>
+<tr class="tot"><td>Total cost</td><td id="r_t"></td></tr>
+<tr class="sub"><td>Total to repay</td><td id="r_p"></td></tr>
+<tr class="sub"><td>Cost as a share of the amount</td><td id="r_s"></td></tr>
+</table>
+</div>
+</div>
+<h2>Fuliza daily fees by balance (2026)</h2>
+<div class="scroll"><table><tr><th>Balance (KSh)</th><th>Daily fee</th><th>Excise 20%</th><th>Total per day</th><th>Grace period</th></tr><tr><td>1 - 100</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">None</td></tr><tr><td>101 - 500</td><td class="n">2.5</td><td class="n">0.5</td><td class="n">3</td><td class="n">First 3 days free</td></tr><tr><td>501 - 1,000</td><td class="n">5</td><td class="n">1</td><td class="n">6</td><td class="n">First 3 days free</td></tr><tr><td>1,001 - 1,500</td><td class="n">18</td><td class="n">3.6</td><td class="n">21.6</td><td class="n">None</td></tr><tr><td>1,501 - 2,500</td><td class="n">20</td><td class="n">4</td><td class="n">24</td><td class="n">None</td></tr><tr><td>2,501 - 70,000</td><td class="n">25</td><td class="n">5</td><td class="n">30</td><td class="n">None</td></tr></table></div>
+<h2>How Fuliza charges work</h2>
+<ul>
+<li>You pay a one-off <b>access fee of 1%</b> of the amount each time you use Fuliza.</li>
+<li>A <b>daily maintenance fee</b> is charged on what you still owe, starting from midnight the next day.</li>
+<li><b>Excise duty of 20%</b> is added on top of the daily fee.</li>
+<li>On balances of KSh 1,000 and below, the daily fee is waived for the first three days. Balances up to KSh 100 never pay a daily fee.</li>
+<li>Money you deposit into M-Pesa goes first to repay your Fuliza balance.</li>
+<li>Repaying fast matters more than the access fee. On KSh 5,000, three days cost about KSh 140, but thirty days cost about KSh 950.</li>
+</ul>
+<p class="note">This is an estimate that assumes your balance stays the same until you repay in full. Part payments can move you into a cheaper band, and your real charges are shown when you dial *334#. Fees were checked against Safaricom's published tariff and 2026 reports in December 2026, and Safaricom can change them. Fuliza Biashara for businesses has different fees and is not included. PesaClear is not a financial advisor.</p>
+</main>
+<footer><a href="/">All PesaClear tools</a> &middot; &copy; 2026 PesaClear. Money, made clear.</footer>
+<script>
+const B=[[1, 100, 0, 0], [101, 500, 2.5, 3], [501, 1000, 5, 3], [1001, 1500, 18, 0], [1501, 2500, 20, 0], [2501, 70000, 25, 0]];
+function calc(a,d){
+  if(!(a>=1))return{e:"Enter an amount of at least KSh 1."};
+  if(a>70000)return{e:"The maximum Fuliza limit is KSh 70,000."};
+  if(!(d>=0)||d>365)return{e:"Enter between 0 and 365 days."};
+  const b=B.find(x=>a>=x[0]&&a<x[1]+1)||B[B.length-1];
+  const access=a*0.01,daily=b[2],days=Math.max(0,d-b[3]),maint=daily*days,ex=maint*0.2;
+  const total=access+maint+ex;
+  return{access,daily,days,maint,ex,total,repay:a+total,pct:total/a*100};
+}
+if(typeof module!=="undefined")module.exports=calc;
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id),A=$("a"),D=$("d");
+const K=n=>"KSh "+n.toLocaleString("en-KE",{minimumFractionDigits:2,maximumFractionDigits:2});
+function show(){
+  $("out").hidden=true;$("err").hidden=true;
+  const a=parseFloat(A.value.replace(/[^0-9.]/g,"")),dv=D.value.replace(/[^0-9]/g,"");
+  if(!a||dv==="")return;
+  const c=calc(a,parseInt(dv,10));
+  if(c.e){$("err").textContent=c.e;$("err").hidden=false;return}
+  $("out").hidden=false;$("tot").textContent=K(c.total);
+  $("r_a").textContent=K(c.access);$("r_d").textContent=c.daily?K(c.daily*1.2)+" with excise":"Free";
+  $("r_n").textContent=c.days;$("r_m").textContent=K(c.maint);$("r_x").textContent=K(c.ex);
+  $("r_t").textContent=K(c.total);$("r_p").textContent=K(c.repay);$("r_s").textContent=c.pct.toFixed(2)+"%";
+}
+A.addEventListener("input",()=>{const x=A.value.replace(/[^0-9]/g,"");A.value=x?Number(x).toLocaleString("en-KE"):"";show()});
+D.addEventListener("input",()=>{D.value=D.value.replace(/[^0-9]/g,"");show()});
+}
+</script>
+</body>
+</html>

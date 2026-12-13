@@ -4,64 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PesaClear: Free Kenya Money Calculators</title>
-<meta name="description" content="Free Kenyan money calculators: net pay (PAYE, NSSF, SHIF/SHA, Housing Levy), M-Pesa charges, Fuliza costs, loan repayments, savings growth, Till fees, rental and turnover tax, and budgeting, with 2026 rates.">
-<style>
-:root{--navy:#12305f;--ink:#14213d;--gold:#e0a82e;--bg:#f6f7fa;--card:#fff;--line:#dde2ec;--mute:#5b6577;--green:#1f7a4d}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1830;--card:#14264a;--ink:#eef1f8;--line:#2a3e66;--mute:#a7b3cc;--navy:#e8edf8;--green:#5fd39a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:#12305f;color:#fff;padding:14px 20px;border-bottom:4px solid var(--gold)}
-header b{font-size:1.25rem;letter-spacing:.2px}header span{color:#e0a82e;margin-left:10px;font-size:.9rem}
-main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
-h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin:.4em 0 .3em;color:var(--navy)}
-h2{font-size:1.3rem;margin:2em 0 .5em;color:var(--navy)}
-.lead{color:var(--mute);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
-label{font-weight:600;display:block;margin-bottom:6px}
-.row{display:flex;gap:10px}
-.row span{display:flex;align-items:center;padding:0 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-weight:600}
-input{flex:1;font:inherit;font-size:1.3rem;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
-input:focus{outline:3px solid var(--gold);border-color:var(--gold)}
-.take{margin:22px 0 6px;color:var(--mute)}
-.big{font-size:clamp(2rem,9vw,3rem);font-weight:800;color:var(--green);line-height:1.1}
-.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:16px 0 4px;background:var(--line)}
-.bar i{display:block;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mute)}
-.legend em{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;font-style:normal}
-table{width:100%;border-collapse:collapse;margin-top:18px}
-td{padding:9px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.sub td{color:var(--mute)}tr.tot td{font-weight:800;border-bottom:0;font-size:1.1rem}
-.note{font-size:.9rem;color:var(--mute);margin-top:14px}
-footer{text-align:center;color:var(--mute);font-size:.85rem;padding:24px 16px}
-p,li{max-width:68ch}
-
-header a{color:#fff;text-decoration:none}
-select{flex:1;font:inherit;font-size:1.1rem;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
-.tools{display:grid;gap:14px;margin-top:20px}
-a.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;color:var(--ink);text-decoration:none}
-a.tool:hover{border-color:var(--gold)}a.tool b{display:block;color:var(--navy);font-size:1.15rem}a.tool span{color:var(--mute);font-size:.95rem}
-.err{color:#c0392b;font-weight:600}.scroll{overflow-x:auto}
-th{text-align:left;padding:8px 0;border-bottom:2px solid var(--line);font-size:.85rem;color:var(--mute)}th:not(:first-child),td.n{text-align:right}
-</style>
+<meta name="description" content="Free Kenyan money calculators: net pay (PAYE, NSSF, SHIF/SHA, Housing Levy), M-Pesa and Fuliza charges, loans, savings, rental and turnover tax, and a budget planner.">
+<meta name="theme-color" content="#1f7a4d">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/logo-256.png">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PesaClear">
+<meta property="og:title" content="PesaClear: Free Kenya Money Calculators">
+<meta property="og:description" content="Free Kenyan money calculators: net pay (PAYE, NSSF, SHIF/SHA, Housing Levy), M-Pesa and Fuliza charges, loans, savings, rental and turnover tax, and a budget planner.">
+<meta property="og:url" content="https://pesaclear.pages.dev/">
+<meta property="og:image" content="https://pesaclear.pages.dev/assets/logo-512.png">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
-<header><a href="/"><b>PesaClear</b></a><span>Money, made clear</span></header>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/logo-128.png" width="38" height="38" alt="PesaClear logo"><span>PesaClear</span></a><nav><a href="/#tools">Tools</a><a href="/about/">About</a></nav></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-net" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1z M11 18h2"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h13v3 M3 8v10a2 2 0 002 2h14a1 1 0 001-1v-9a1 1 0 00-1-1H5a2 2 0 01-2-2z M16 14.5h.01"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6z M5 10v8 M9 10v8 M15 10v8 M19 10v8 M3 20h18"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M5 7c0-1.1 3.1-2 7-2s7 .9 7 2-3.1 2-7 2-7-.9-7-2z M5 7v5c0 1.1 3.1 2 7 2s7-.9 7-2V7 M5 12v5c0 1.1 3.1 2 7 2s7-.9 7-2v-5"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9 M4 9a2.5 2.5 0 005 0 2.5 2.5 0 006 0 2.5 2.5 0 005 0 M5 12v8h14v-8 M10 20v-5h4v5"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8 M5 10v10h14V10 M10 20v-5h4v5"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11 M10 20V4 M16 20v-6 M22 20H2"/></symbol><symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3v9h9 M12 3a9 9 0 109 9"/></symbol></defs></svg>
 <main>
-<h1>Free money tools for Kenyans</h1>
-<p class="lead">Simple calculators that show exactly where your shillings go. Updated with 2026 rates.</p>
-<div class="tools">
-<a class="tool" href="/net-pay-calculator/"><b>Net pay calculator</b><span>PAYE, NSSF, SHIF/SHA and Housing Levy on your salary, and your take-home pay.</span></a>
-<a class="tool" href="/mpesa-charges-calculator/"><b>M-Pesa charges calculator</b><span>Exact fee to send money, withdraw at an agent or withdraw at an ATM.</span></a>
-<a class="tool" href="/fuliza-cost-calculator/"><b>Fuliza cost calculator</b><span>The access fee, daily fees and excise duty on a Fuliza overdraft, and what it really costs you.</span></a>
-<a class="tool" href="/loan-repayment-calculator/"><b>Loan repayment calculator</b><span>Monthly payment, total interest and the true yearly rate, for flat and reducing balance loans.</span></a>
-<a class="tool" href="/savings-growth-calculator/"><b>Savings growth calculator</b><span>See how money grows in a money market fund, T-bill or SACCO, with monthly savings and 15% tax.</span></a>
-<a class="tool" href="/business-till-fee-calculator/"><b>M-Pesa Till fee calculator</b><span>What Safaricom charges your business on Lipa na M-Pesa Buy Goods sales, per sale and per month.</span></a>
-<a class="tool" href="/rental-income-tax-calculator/"><b>Rental income tax calculator</b><span>Monthly rental income tax for landlords, resident and non-resident, with 2026 rules.</span></a>
-<a class="tool" href="/turnover-tax-calculator/"><b>Turnover tax calculator</b><span>The 1.5% turnover tax for small businesses, and whether you qualify.</span></a>
-<a class="tool" href="/budget-planner/"><b>Monthly budget planner</b><span>See where your money goes and how it compares with the 50/30/20 rule.</span></a>
-</div>
-<p class="note">More tools are on the way. PesaClear is not a financial or tax advisor.</p>
+<section class="wrap hero">
+<div><h1>Your money, in plain numbers.</h1><p class="lead">Free calculators for Kenyans. No sign-up, no jargon, just the answer, using the latest 2026 rates.</p><p><a class="btn" href="/net-pay-calculator/">Calculate my salary</a><a class="btn ghost" href="#tools">See all tools</a></p></div>
+<div class="card ex"><div class="k">On a KSh 50,000 salary</div><div class="v">KSh 39,029</div><div class="bar"><i style="width:78%;background:#1f7a4d"></i><i style="width:11.7%;background:#e0a82e"></i><i style="width:6%;background:#4a78c2"></i><i style="width:2.75%;background:#8d6fd1"></i><i style="width:1.5%;background:#c4527a"></i></div><div class="k">Take-home pay after PAYE, NSSF, SHIF/SHA and Housing Levy</div></div>
+</section>
+<section class="wrap" id="tools"><h2>All tools</h2><div class="tgrid"><a class="tc" href="/net-pay-calculator/"><span class="ic c1"><svg aria-hidden="true"><use href="#i-net"/></svg></span><b>Net pay</b><small>What lands in your account after PAYE, NSSF, SHIF/SHA and the Housing Levy.</small></a><a class="tc" href="/mpesa-charges-calculator/"><span class="ic c2"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><b>M-Pesa charges</b><small>The exact fee to send, withdraw at an agent or use an ATM.</small></a><a class="tc" href="/fuliza-cost-calculator/"><span class="ic c3"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><b>Fuliza cost</b><small>The real price of a Fuliza overdraft, fee by fee.</small></a><a class="tc" href="/loan-repayment-calculator/"><span class="ic c1"><svg aria-hidden="true"><use href="#i-bank"/></svg></span><b>Loan repayment</b><small>Monthly payment and true yearly rate, flat or reducing balance.</small></a><a class="tc" href="/savings-growth-calculator/"><span class="ic c2"><svg aria-hidden="true"><use href="#i-coins"/></svg></span><b>Savings growth</b><small>See T-bill and money market savings grow, after 15% tax.</small></a><a class="tc" href="/business-till-fee-calculator/"><span class="ic c3"><svg aria-hidden="true"><use href="#i-store"/></svg></span><b>Till fees</b><small>What Safaricom charges merchants on Buy Goods sales.</small></a><a class="tc" href="/rental-income-tax-calculator/"><span class="ic c1"><svg aria-hidden="true"><use href="#i-house"/></svg></span><b>Rental tax</b><small>Monthly rental income tax for resident and non-resident landlords.</small></a><a class="tc" href="/turnover-tax-calculator/"><span class="ic c2"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><b>Turnover tax</b><small>The 1.5% turnover tax for small businesses, and who qualifies.</small></a><a class="tc" href="/budget-planner/"><span class="ic c3"><svg aria-hidden="true"><use href="#i-pie"/></svg></span><b>Budget planner</b><small>Where your money goes, compared with the 50/30/20 rule.</small></a></div></section>
+<section class="steps"><div class="wrap">
+<div><b>1. Enter your numbers</b><p>Your salary, loan amount, rent or sales. Nothing is saved or sent anywhere.</p></div>
+<div><b>2. See the breakdown</b><p>Every fee, tax and deduction, line by line, so you know where the money goes.</p></div>
+<div><b>3. Decide with confidence</b><p>Rates come from official sources and show the date they were last checked.</p></div>
+</div></section>
 </main>
-<footer><a href="/">All PesaClear tools</a> &middot; &copy; 2026 PesaClear. Money, made clear.</footer>
+<footer class="foot"><div class="wrap"><span><img src="/assets/logo-128.png" width="24" height="24" alt="">PesaClear. Money, made clear.</span><span><a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span><p class="disc">PesaClear gives general information and estimates, not financial, legal or tax advice. Rates and rules change, so confirm with the official source before you decide.</p></div></footer>
+
 </body>
 </html>

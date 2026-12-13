@@ -3,63 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monthly Budget Planner Kenya: 50/30/20 Budget Calculator | PesaClear</title>
+<title>Monthly Budget Planner Kenya: 50/30/20 Calculator | PesaClear</title>
 <meta name="description" content="Free monthly budget planner for Kenyans. Enter your income and spending to see where your money goes and how it compares with the 50/30/20 rule.">
-<style>
-:root{--navy:#12305f;--ink:#14213d;--gold:#e0a82e;--bg:#f6f7fa;--card:#fff;--line:#dde2ec;--mute:#5b6577;--green:#1f7a4d}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1830;--card:#14264a;--ink:#eef1f8;--line:#2a3e66;--mute:#a7b3cc;--navy:#e8edf8;--green:#5fd39a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:#12305f;color:#fff;padding:14px 20px;border-bottom:4px solid var(--gold)}
-header b{font-size:1.25rem;letter-spacing:.2px}header span{color:#e0a82e;margin-left:10px;font-size:.9rem}
-main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
-h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin:.4em 0 .3em;color:var(--navy)}
-h2{font-size:1.3rem;margin:2em 0 .5em;color:var(--navy)}
-.lead{color:var(--mute);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
-label{font-weight:600;display:block;margin-bottom:6px}
-.row{display:flex;gap:10px}
-.row span{display:flex;align-items:center;padding:0 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-weight:600}
-input{flex:1;font:inherit;font-size:1.3rem;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
-input:focus{outline:3px solid var(--gold);border-color:var(--gold)}
-.take{margin:22px 0 6px;color:var(--mute)}
-.big{font-size:clamp(2rem,9vw,3rem);font-weight:800;color:var(--green);line-height:1.1}
-.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:16px 0 4px;background:var(--line)}
-.bar i{display:block;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--mute)}
-.legend em{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;font-style:normal}
-table{width:100%;border-collapse:collapse;margin-top:18px}
-td{padding:9px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.sub td{color:var(--mute)}tr.tot td{font-weight:800;border-bottom:0;font-size:1.1rem}
-.note{font-size:.9rem;color:var(--mute);margin-top:14px}
-footer{text-align:center;color:var(--mute);font-size:.85rem;padding:24px 16px}
-p,li{max-width:68ch}
-
-header a{color:#fff;text-decoration:none}
-select{flex:1;font:inherit;font-size:1.1rem;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
-.tools{display:grid;gap:14px;margin-top:20px}
-a.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;color:var(--ink);text-decoration:none}
-a.tool:hover{border-color:var(--gold)}a.tool b{display:block;color:var(--navy);font-size:1.15rem}a.tool span{color:var(--mute);font-size:.95rem}
-.err{color:#c0392b;font-weight:600}.scroll{overflow-x:auto}
-th{text-align:left;padding:8px 0;border-bottom:2px solid var(--line);font-size:.85rem;color:var(--mute)}th:not(:first-child),td.n{text-align:right}
-</style>
+<meta name="theme-color" content="#1f7a4d">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/logo-256.png">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PesaClear">
+<meta property="og:title" content="Monthly Budget Planner Kenya: 50/30/20 Calculator | PesaClear">
+<meta property="og:description" content="Free monthly budget planner for Kenyans. Enter your income and spending to see where your money goes and how it compares with the 50/30/20 rule.">
+<meta property="og:url" content="https://pesaclear.pages.dev/budget-planner/">
+<meta property="og:image" content="https://pesaclear.pages.dev/assets/logo-512.png">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
-<header><a href="/"><b>PesaClear</b></a><span>Money, made clear</span></header>
-<main>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/logo-128.png" width="38" height="38" alt="PesaClear logo"><span>PesaClear</span></a><nav><a href="/#tools">Tools</a><a href="/about/">About</a></nav></div></header>
+<main class="wrap">
+<p class="crumb"><a href="/">Home</a> / Budget planner</p>
 <h1>Monthly budget planner</h1>
 <p class="lead">Enter your monthly income and what you spend in each area. See what is left and how your spending compares with the 50/30/20 rule.</p>
-<div class="card">
+<span class="tag">Private: nothing you type is sent or saved</span>
+
+<div class="card"><div class="cin">
 <label for="inc">Monthly take-home income</label>
-<div class="row"><span>KSh</span><input id="inc" type="text" inputmode="numeric" placeholder="e.g. 60,000" autocomplete="off"></div>
+<div class="row"><span>KSh</span><input autocomplete="off" id="inc" inputmode="numeric" placeholder="e.g. 60,000" type="text"/></div>
 <p class="note">Not sure of your take-home? Use our <a href="/net-pay-calculator/">net pay calculator</a>.</p>
 <h2 style="margin-top:20px">Your monthly spending</h2>
-<label for="c_rent" style="margin-top:12px">Rent or housing</label><div class="row"><span>KSh</span><input id="c_rent" class="c" data-g="n" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div><label for="c_food" style="margin-top:12px">Food and groceries</label><div class="row"><span>KSh</span><input id="c_food" class="c" data-g="n" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div><label for="c_transport" style="margin-top:12px">Transport and fuel</label><div class="row"><span>KSh</span><input id="c_transport" class="c" data-g="n" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div><label for="c_util" style="margin-top:12px">Electricity, water and internet</label><div class="row"><span>KSh</span><input id="c_util" class="c" data-g="n" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div><label for="c_air" style="margin-top:12px">Airtime and data</label><div class="row"><span>KSh</span><input id="c_air" class="c" data-g="n" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div><label for="c_school" style="margin-top:12px">School fees</label><div class="row"><span>KSh</span><input id="c_school" class="c" data-g="n" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div><label for="c_debt" style="margin-top:12px">Loan and Fuliza repayments</label><div class="row"><span>KSh</span><input id="c_debt" class="c" data-g="n" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div><label for="c_fun" style="margin-top:12px">Eating out and entertainment</label><div class="row"><span>KSh</span><input id="c_fun" class="c" data-g="w" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div><label for="c_shop" style="margin-top:12px">Shopping and personal care</label><div class="row"><span>KSh</span><input id="c_shop" class="c" data-g="w" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div><label for="c_other" style="margin-top:12px">Other spending</label><div class="row"><span>KSh</span><input id="c_other" class="c" data-g="w" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div><label for="c_save" style="margin-top:12px">Savings and investments</label><div class="row"><span>KSh</span><input id="c_save" class="c" data-g="s" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
-<p class="note err" id="err" hidden></p>
-<div id="out" hidden>
+<label for="c_rent" style="margin-top:12px">Rent or housing</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_rent" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_food" style="margin-top:12px">Food and groceries</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_food" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_transport" style="margin-top:12px">Transport and fuel</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_transport" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_util" style="margin-top:12px">Electricity, water and internet</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_util" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_air" style="margin-top:12px">Airtime and data</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_air" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_school" style="margin-top:12px">School fees</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_school" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_debt" style="margin-top:12px">Loan and Fuliza repayments</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_debt" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_fun" style="margin-top:12px">Eating out and entertainment</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="w" id="c_fun" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_shop" style="margin-top:12px">Shopping and personal care</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="w" id="c_shop" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_other" style="margin-top:12px">Other spending</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="w" id="c_other" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_save" style="margin-top:12px">Savings and investments</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="s" id="c_save" inputmode="numeric" placeholder="0" type="text"/></div>
+<p class="note err" hidden="" id="err"></p>
+
+</div><div class="cout"><div hidden="" id="out">
 <p class="take" id="lab">Left over each month</p>
 <div class="big" id="left"></div>
-<div class="bar" id="bar" role="img" aria-label="Breakdown of income"></div>
+<div aria-label="Breakdown of income" class="bar" id="bar" role="img"></div>
 <div class="legend" id="leg"></div>
 <table>
 <tr><td>Needs</td><td id="r_n"></td></tr>
@@ -68,8 +45,7 @@ th{text-align:left;padding:8px 0;border-bottom:2px solid var(--line);font-size:.
 <tr class="tot"><td>Total planned</td><td id="r_t"></td></tr>
 </table>
 <p class="note" id="msg"></p>
-</div>
-</div>
+</div></div></div>
 <h2>The 50/30/20 rule</h2>
 <p>A popular rule of thumb says about <b>50%</b> of your income should go to needs (rent, food, transport, bills, debt payments), about <b>30%</b> to wants (eating out, entertainment, shopping), and about <b>20%</b> to savings. It is a starting point, not a law. In a city where rent is high, needs can take more than half, and that is fine as long as you are not borrowing to cover everyday costs.</p>
 <h2>Tips</h2>
@@ -79,8 +55,12 @@ th{text-align:left;padding:8px 0;border-bottom:2px solid var(--line);font-size:.
 <li>See how your savings could grow with the <a href="/savings-growth-calculator/">savings growth calculator</a>.</li>
 </ul>
 <p class="note">This planner does not store or send your numbers anywhere. Everything is worked out in your browser. It is general guidance and not financial advice.</p>
+
+<h2>Related tools</h2>
+<div class="rel"><a href="/net-pay-calculator/">Net pay</a><a href="/savings-growth-calculator/">Savings growth</a><a href="/loan-repayment-calculator/">Loan repayment</a><a href="/fuliza-cost-calculator/">Fuliza cost</a></div>
+<aside class="ad-slot" aria-hidden="true"></aside>
 </main>
-<footer><a href="/">All PesaClear tools</a> &middot; &copy; 2026 PesaClear. Money, made clear.</footer>
+<footer class="foot"><div class="wrap"><span><img src="/assets/logo-128.png" width="24" height="24" alt="">PesaClear. Money, made clear.</span><span><a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span><p class="disc">PesaClear gives general information and estimates, not financial, legal or tax advice. Rates and rules change, so confirm with the official source before you decide.</p></div></footer>
 <script>
 function calc(inc,items){
   if(!(inc>0))return{e:"Enter your monthly income."};

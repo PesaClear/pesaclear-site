@@ -24,7 +24,6 @@
 <h1>Monthly budget planner</h1>
 <p class="lead">Enter your monthly income and what you spend in each area. See what is left and how your spending compares with the 50/30/20 rule.</p>
 <span class="tag">Private: nothing you type is sent or saved</span>
-
 <div class="card"><div class="cin">
 <label for="inc">Monthly take-home income</label>
 <div class="row"><span>KSh</span><input autocomplete="off" id="inc" inputmode="numeric" placeholder="e.g. 60,000" type="text"/></div>
@@ -32,7 +31,6 @@
 <h2 style="margin-top:20px">Your monthly spending</h2>
 <label for="c_rent" style="margin-top:12px">Rent or housing</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_rent" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_food" style="margin-top:12px">Food and groceries</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_food" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_transport" style="margin-top:12px">Transport and fuel</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_transport" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_util" style="margin-top:12px">Electricity, water and internet</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_util" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_air" style="margin-top:12px">Airtime and data</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_air" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_school" style="margin-top:12px">School fees</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_school" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_debt" style="margin-top:12px">Loan and Fuliza repayments</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="n" id="c_debt" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_fun" style="margin-top:12px">Eating out and entertainment</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="w" id="c_fun" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_shop" style="margin-top:12px">Shopping and personal care</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="w" id="c_shop" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_other" style="margin-top:12px">Other spending</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="w" id="c_other" inputmode="numeric" placeholder="0" type="text"/></div><label for="c_save" style="margin-top:12px">Savings and investments</label><div class="row"><span>KSh</span><input autocomplete="off" class="c" data-g="s" id="c_save" inputmode="numeric" placeholder="0" type="text"/></div>
 <p class="note err" hidden="" id="err"></p>
-
 </div><div class="cout"><div hidden="" id="out">
 <p class="take" id="lab">Left over each month</p>
 <div class="big" id="left"></div>
@@ -45,7 +43,7 @@
 <tr class="tot"><td>Total planned</td><td id="r_t"></td></tr>
 </table>
 <p class="note" id="msg"></p>
-</div></div></div>
+</div></div></div><div class="txt">
 <h2>The 50/30/20 rule</h2>
 <p>A popular rule of thumb says about <b>50%</b> of your income should go to needs (rent, food, transport, bills, debt payments), about <b>30%</b> to wants (eating out, entertainment, shopping), and about <b>20%</b> to savings. It is a starting point, not a law. In a city where rent is high, needs can take more than half, and that is fine as long as you are not borrowing to cover everyday costs.</p>
 <h2>Tips</h2>
@@ -55,10 +53,9 @@
 <li>See how your savings could grow with the <a href="/savings-growth-calculator/">savings growth calculator</a>.</li>
 </ul>
 <p class="note">This planner does not store or send your numbers anywhere. Everything is worked out in your browser. It is general guidance and not financial advice.</p>
-
-<h2>Related tools</h2>
+</div><h2>Related tools</h2>
 <div class="rel"><a href="/net-pay-calculator/">Net pay</a><a href="/savings-growth-calculator/">Savings growth</a><a href="/loan-repayment-calculator/">Loan repayment</a><a href="/fuliza-cost-calculator/">Fuliza cost</a></div>
-<aside class="ad-slot" aria-hidden="true"></aside>
+<aside aria-hidden="true" class="ad-slot"></aside>
 </main>
 <footer class="foot"><div class="wrap"><span><img src="/assets/logo-128.png" width="24" height="24" alt="">PesaClear. Money, made clear.</span><span><a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span><p class="disc">PesaClear gives general information and estimates, not financial, legal or tax advice. Rates and rules change, so confirm with the official source before you decide.</p></div></footer>
 <script>

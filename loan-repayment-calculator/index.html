@@ -24,7 +24,6 @@
 <h1>Loan repayment calculator</h1>
 <p class="lead">Work out your monthly payment, total interest and the real yearly cost of a loan from a bank, SACCO, app or chama.</p>
 <span class="tag">Flat and reducing balance loans</span>
-
 <div class="card"><div class="cin">
 <label for="a">Loan amount</label>
 <div class="row"><span>KSh</span><input autocomplete="off" id="a" inputmode="numeric" placeholder="e.g. 100,000" type="text"/></div>
@@ -37,7 +36,6 @@
 <label for="f" style="margin-top:16px">Processing fee, % of loan (optional)</label>
 <div class="row"><input autocomplete="off" id="f" inputmode="decimal" placeholder="e.g. 2" type="text"/></div>
 <p class="note err" hidden="" id="err"></p>
-
 </div><div class="cout"><div hidden="" id="out">
 <p class="take">Your monthly payment</p>
 <div class="big" id="pay"></div>
@@ -53,7 +51,7 @@
 </table>
 <h2>Repayment schedule</h2>
 <div class="scroll" style="max-height:380px;overflow-y:auto"><table><thead><tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="sch"></tbody></table></div>
-</div></div></div>
+</div></div></div><div class="txt">
 <h2>Flat rate vs reducing balance</h2>
 <p>With a <b>reducing balance</b> loan, you pay interest only on what you still owe, so interest shrinks as you repay. With a <b>flat rate</b> loan, interest is worked out on the full amount for the whole period, even though you are paying the loan back month by month. That makes a flat rate cost much more than it sounds. For example, a 12% flat rate over 12 months works out to about 21% a year on a reducing balance basis. This calculator shows that "true yearly interest rate" so you can compare offers fairly.</p>
 <h2>Tips before you borrow</h2>
@@ -64,10 +62,9 @@
 <li>Keep your total monthly loan payments comfortably below your take-home pay, which you can check with our net pay calculator.</li>
 </ul>
 <p class="note">This is an estimate for equal monthly payments. Your lender's figures may differ because of how they count days, rounding, insurance, excise duty on fees or penalties. Ask for the full cost of the loan in writing before you sign. PesaClear is not a financial advisor.</p>
-
-<h2>Related tools</h2>
+</div><h2>Related tools</h2>
 <div class="rel"><a href="/fuliza-cost-calculator/">Fuliza cost</a><a href="/budget-planner/">Budget planner</a><a href="/savings-growth-calculator/">Savings growth</a><a href="/net-pay-calculator/">Net pay</a></div>
-<aside class="ad-slot" aria-hidden="true"></aside>
+<aside aria-hidden="true" class="ad-slot"></aside>
 </main>
 <footer class="foot"><div class="wrap"><span><img src="/assets/logo-128.png" width="24" height="24" alt="">PesaClear. Money, made clear.</span><span><a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span><p class="disc">PesaClear gives general information and estimates, not financial, legal or tax advice. Rates and rules change, so confirm with the official source before you decide.</p></div></footer>
 <script>

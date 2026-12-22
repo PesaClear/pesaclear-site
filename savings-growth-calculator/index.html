@@ -24,7 +24,6 @@
 <h1>Savings growth calculator</h1>
 <p class="lead">See how your money can grow in a money market fund, T-bill, SACCO or bank account, with monthly savings and compound interest.</p>
 <span class="tag">T-bill rates from 7 December 2026</span>
-
 <div class="card"><div class="cin">
 <label for="s">Starting amount (optional)</label>
 <div class="row"><span>KSh</span><input autocomplete="off" id="s" inputmode="numeric" placeholder="e.g. 50,000" type="text"/></div>
@@ -39,7 +38,6 @@
 <div class="row"><input autocomplete="off" id="y" inputmode="numeric" placeholder="e.g. 5" type="text"/></div>
 <label class="chk" for="x"><input checked="" id="x" type="checkbox"/> Deduct 15% withholding tax on the interest</label>
 <p class="note err" hidden="" id="err"></p>
-
 </div><div class="cout"><div hidden="" id="out">
 <p class="take">Your savings after <span id="yy"></span></p>
 <div class="big" id="fin"></div>
@@ -52,7 +50,7 @@
 </table>
 <h2>Year by year</h2>
 <div class="scroll"><table><thead><tr><th>Year</th><th>Total put in</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="sch"></tbody></table></div>
-</div></div></div>
+</div></div></div><div class="txt">
 <h2>How this calculator works</h2>
 <ul>
 <li>Your starting amount grows at the rate you enter, and your monthly saving is added at the end of each month.</li>
@@ -67,10 +65,9 @@
 <li>Compare any rate with inflation. If prices rise faster than your interest, your money buys less over time.</li>
 </ul>
 <p class="note">This is an estimate that assumes a steady rate for the whole period. Real rates change, and past returns are not a promise of future ones. T-bill averages come from the Central Bank of Kenya's auction results of 7 December 2026. PesaClear is not a financial advisor.</p>
-
-<h2>Related tools</h2>
+</div><h2>Related tools</h2>
 <div class="rel"><a href="/budget-planner/">Budget planner</a><a href="/loan-repayment-calculator/">Loan repayment</a><a href="/net-pay-calculator/">Net pay</a></div>
-<aside class="ad-slot" aria-hidden="true"></aside>
+<aside aria-hidden="true" class="ad-slot"></aside>
 </main>
 <footer class="foot"><div class="wrap"><span><img src="/assets/logo-128.png" width="24" height="24" alt="">PesaClear. Money, made clear.</span><span><a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></span><p class="disc">PesaClear gives general information and estimates, not financial, legal or tax advice. Rates and rules change, so confirm with the official source before you decide.</p></div></footer>
 <script>

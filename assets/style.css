@@ -73,3 +73,13 @@ a.tc b{display:block;margin-top:8px}a.tc small{display:block;color:var(--mute);f
 .foot a{color:var(--mute)}.foot img{border-radius:50%;vertical-align:middle;margin-right:8px}
 .foot .disc{flex-basis:100%;margin:0;font-size:.82rem}
 .prose h2{margin-top:1.6em}
+@media (min-width:1000px){
+.top .wrap,.foot .wrap,.hero.wrap,#tools.wrap,.steps .wrap,main.wrap:not(.prose){max-width:none;padding-left:3%;padding-right:3%}
+.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:30px;align-items:start}
+.cin{max-width:640px}
+.cout #out{max-width:760px}
+.txt{column-count:2;column-gap:48px}
+.txt>*{break-inside:avoid}
+.txt>h2{break-after:avoid}
+}
